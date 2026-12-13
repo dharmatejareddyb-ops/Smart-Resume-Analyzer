@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results | ResumeIQ</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            ResumeIQ
+        </div>
+
+        <a href="/" class="primary-btn">← Analyze Another Resume</a>
+    </nav>
+
+    <main class="results-page">
+
+        <section class="results-header">
+            <div class="hero-tag">✦ ANALYSIS COMPLETE</div>
+            <h1>Your Resume <span>Insights</span></h1>
+            <p>Here's how your resume compares with the provided job description.</p>
+        </section>
+
+        <!-- Overall Score -->
+
+        <section class="score-card">
+
+            <div class="score-circle"
+                 style="--score: {{ results.match_score }}%;">
+                <div class="score-inner">
+                    <h2>{{ results.match_score }}%</h2>
+                    <span>Match Score</span>
+                </div>
+            </div>
+
+            <div class="score-details">
+                <h2>Your Compatibility Overview</h2>
+
+                <p>
+                    This score is an estimated comparison based on detected
+                    skills and text similarity. It is not a hiring probability.
+                </p>
+
+                <div class="score-breakdown">
+
+                    <div>
+                        <span>Skill Match</span>
+                        <strong>{{ results.skill_score }}%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div style="width: {{ results.skill_score }}%;"></div>
+                    </div>
+
+                    <div>
+                        <span>Text Similarity</span>
+                        <strong>{{ results.similarity_score }}%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div style="width: {{ results.similarity_score }}%;"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Matched and Missing Skills -->
+
+        <section class="results-grid">
+
+            <div class="result-box matched-box">
+
+                <div class="result-heading">
+                    <span class="result-icon">✓</span>
+                    <div>
+                        <h3>Matched Skills</h3>
+                        <p>Skills found in your resume</p>
+                    </div>
+                </div>
+
+                {% if results.matched_skills %}
+                    <div class="skill-list">
+                        {% for skill in results.matched_skills %}
+                            <span class="skill-tag matched">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="empty-message">No matching skills detected.</p>
+                {% endif %}
+
+            </div>
+
+            <div class="result-box missing-box">
+
+                <div class="result-heading">
+                    <span class="result-icon">!</span>
+                    <div>
+                        <h3>Missing Skills</h3>
+                        <p>Skills not detected in your resume</p>
+                    </div>
+                </div>
+
+                {% if results.missing_skills %}
+                    <div class="skill-list">
+                        {% for skill in results.missing_skills %}
+                            <span class="skill-tag missing">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="empty-message">No missing skills detected.</p>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        <!-- All Resume Skills -->
+
+        <section class="result-box detected-box">
+
+            <div class="result-heading">
+                <span class="result-icon">✦</span>
+                <div>
+                    <h3>Resume Skills Overview</h3>
+                    <p>Skills identified from your uploaded resume</p>
+                </div>
+            </div>
+
+            {% if resume_skills %}
+                <div class="skill-list">
+                    {% for skill in resume_skills %}
+                        <span class="skill-tag">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-message">
+                    No skills were detected. Check whether your resume contains readable text.
+                </p>
+            {% endif %}
+
+        </section>
+
+        <!-- Personalized Recommendations -->
+
+        <section class="improvement-card">
+
+            <h3>💡 Personalized Improvement Recommendations</h3>
+
+            <p>
+                Based on the comparison, here are some suggestions
+                to improve your job readiness.
+            </p>
+
+            {% if results.recommendations %}
+
+                <div class="recommendation-list">
+
+                    {% for recommendation in results.recommendations %}
+
+                        <div class="recommendation-item">
+                            <span class="recommendation-icon">✦</span>
+                            <p>{{ recommendation }}</p>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p>No additional recommendations available.</p>
+
+            {% endif %}
+
+            <a href="/" class="primary-btn">
+                Analyze Another Resume →
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="logo">✦ ResumeIQ</div>
+        <p>Built to make career preparation smarter.</p>
+        <span>Smart Resume Analyzer | 2026</span>
+    </footer>
+
+</body>
+</html>

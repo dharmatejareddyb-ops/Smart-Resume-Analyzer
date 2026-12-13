@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis History | ResumeIQ</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">✦ ResumeIQ</div>
+        <a href="/" class="primary-btn">← Home</a>
+    </nav>
+
+    <main class="results-page">
+
+        <section class="results-header">
+            <div class="hero-tag">✦ YOUR ACTIVITY</div>
+            <h1>Analysis <span>History</span></h1>
+            <p>Review your previous resume matching results.</p>
+        </section>
+
+        {% if analyses %}
+
+            <section class="history-list">
+
+                {% for item in analyses %}
+
+                    <div class="result-box history-card">
+
+                        <div class="result-heading">
+                            <div>
+                                <h3>Resume Analysis #{{ item.id }}</h3>
+                                <p>{{ item.created_at }}</p>
+                            </div>
+
+                            <h2>{{ item.match_score }}%</h2>
+                        </div>
+
+                        <div class="score-breakdown">
+
+                            <div>
+                                <span>Skill Match</span>
+                                <strong>{{ item.skill_score }}%</strong>
+                            </div>
+
+                            <div>
+                                <span>Text Similarity</span>
+                                <strong>{{ item.similarity_score }}%</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="history-skills">
+                            <p><strong>Matched Skills:</strong></p>
+
+                            {% if item.matched_skills %}
+                                <div class="skill-list">
+                                    {% for skill in item.matched_skills %}
+                                        <span class="skill-tag matched">
+                                            {{ skill }}
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <p>No matched skills.</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="history-skills">
+                            <p><strong>Missing Skills:</strong></p>
+
+                            {% if item.missing_skills %}
+                                <div class="skill-list">
+                                    {% for skill in item.missing_skills %}
+                                        <span class="skill-tag missing">
+                                            {{ skill }}
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <p>No missing skills.</p>
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% else %}
+
+            <section class="result-box">
+                <h3>No Analysis History Yet</h3>
+                <p>Upload a resume and analyze it to see your history here.</p>
+                <a href="/" class="primary-btn">Analyze Resume →</a>
+            </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

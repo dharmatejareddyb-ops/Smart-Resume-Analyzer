@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeIQ | Smart Resume Analyzer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">Resume<span>IQ</span></a>
+
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#analyzer">Analyze Resume</a>
+            <a href="/history" class="nav-history">Analysis History</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    <span class="status-dot"></span>
+                    AI-Powered Resume Intelligence
+                </div>
+
+                <h1>
+                    Make your resume<br>
+                    <span>job-ready.</span>
+                </h1>
+
+                <p>
+                    Understand how well your resume matches a job description.
+                    Discover skill gaps, explore improvement suggestions, and
+                    make more informed career decisions.
+                </p>
+
+                <a href="#analyzer" class="primary-btn">
+                    Analyze My Resume →
+                </a>
+
+                <div class="hero-note">
+                    <span>✓</span> PDF support
+                    <span>✓</span> Skill analysis
+                    <span>✓</span> Match insights
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="visual-top">
+                        <span class="visual-dot"></span>
+                        <span>RESUME ANALYSIS</span>
+                        <span class="visual-menu">•••</span>
+                    </div>
+
+                    <div class="visual-score">
+                        <div>
+                            <p>Resume match</p>
+                            <h2>AI <span>INSIGHTS</span></h2>
+                        </div>
+                        <div class="score-circle">
+                            <span>IQ</span>
+                        </div>
+                    </div>
+
+                    <div class="visual-line">
+                        <span>Skills detected</span>
+                        <strong>Python · SQL · ML</strong>
+                    </div>
+
+                    <div class="visual-line">
+                        <span>Skill gaps</span>
+                        <strong class="gap-text">Improvement areas</strong>
+                    </div>
+
+                    <div class="visual-progress">
+                        <div></div>
+                    </div>
+
+                    <p class="visual-footer">Your next career step starts here.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+                <span class="section-tag">WHAT YOU GET</span>
+                <h2>Understand your resume better.</h2>
+                <p>Useful insights to help you prepare for your target role.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">01</div>
+                    <h3>Resume Matching</h3>
+                    <p>Compare your resume with a job description using text similarity and skill matching.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">02</div>
+                    <h3>Skill Gap Analysis</h3>
+                    <p>Identify skills found in the job description but not detected in your resume.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">03</div>
+                    <h3>Improvement Insights</h3>
+                    <p>Get suggestions based on missing skills to guide your resume improvements.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">04</div>
+                    <h3>Analysis History</h3>
+                    <p>Review your previous resume analyses and compare their results.</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section class="analyzer-section" id="analyzer">
+
+            <div class="analyzer-heading">
+                <span class="section-tag">START ANALYZING</span>
+                <h2>Let's analyze your resume.</h2>
+                <p>Upload your resume and enter the job description below.</p>
+            </div>
+
+            <div class="analyzer-card">
+
+                <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+                    <div class="form-group">
+                        <label for="resume">Upload your resume</label>
+
+                        <div class="upload-area">
+                            <div class="upload-icon">↑</div>
+
+                            <h3>Choose your resume PDF</h3>
+
+                            <p>Upload a PDF file (maximum 5 MB)</p>
+
+                            <input
+                                type="file"
+                                id="resume"
+                                name="resume"
+                                accept=".pdf,application/pdf"
+                                required
+                            >
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="job_description">Job Description</label>
+
+                        <textarea
+                            id="job_description"
+                            name="job_description"
+                            rows="9"
+                            placeholder="Paste the complete job description here...
+
+Example:
+We are looking for a Python Developer with knowledge of Python, SQL, Flask, Machine Learning, HTML, CSS, Git and REST APIs..."
+                            required
+                        ></textarea>
+
+                        <p class="input-hint">
+                            Include the required skills and responsibilities for better comparison.
+                        </p>
+                    </div>
+
+
+                    <button type="submit" class="analyze-btn">
+                        Analyze Resume →
+                    </button>
+
+                    <p class="privacy-note">
+                        Your resume is processed by this application for analysis.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <div class="footer-logo">Resume<span>IQ</span></div>
+        <p>Smart Resume Analyzer · Built with Python, Flask and Machine Learning</p>
+        <p class="copyright">© 2026 ResumeIQ. All rights reserved.</p>
+    </footer>
+
+
+    <script>
+        const resumeInput = document.getElementById("resume");
+
+        resumeInput.addEventListener("change", function () {
+            const uploadArea = document.querySelector(".upload-area");
+            const heading = uploadArea.querySelector("h3");
+            const description = uploadArea.querySelector("p");
+
+            if (this.files.length > 0) {
+                heading.textContent = this.files[0].name;
+                description.textContent = "Resume selected successfully";
+            } else {
+                heading.textContent = "Choose your resume PDF";
+                description.textContent = "Upload a PDF file (maximum 5 MB)";
+            }
+        });
+    </script>
+
+</body>
+</html>
+
